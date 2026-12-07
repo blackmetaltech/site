@@ -39,7 +39,7 @@ test("no unreferenced shots or clips", () => {
 
 const ORDER = ["gigawatt", "spike", "grid", "equilibrium", "circuits", "loadpath"];
 const TIERS = { gigawatt: "stable", spike: "stable", grid: "beta", equilibrium: "beta", circuits: "beta", loadpath: "alpha" };
-const VERSIONS = { gigawatt: "0.9.5", spike: "0.5.2", grid: "1.19.0", equilibrium: "0.14.1", circuits: "0.6.0" };
+const VERSIONS = { gigawatt: "0.9.5", spike: "0.5.2", grid: "1.19.0", equilibrium: "0.14.1", circuits: "0.7.0" };
 
 test("six acts in order", () => {
   assert.deepEqual([...html.matchAll(/<article class="act [^"]*" id="([^"]+)"/g)].map((m) => m[1]), ORDER);
