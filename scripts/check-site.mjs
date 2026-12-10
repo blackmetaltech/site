@@ -24,7 +24,6 @@ test("assets resolve", () => {
   const refs = [
     ...[...html.matchAll(/(?:src|href|poster)="([^"]+)"/g)].map((m) => m[1]),
     ...[...html.matchAll(/content="(https:\/\/blackmetal\.tech\/assets\/[^"]+)"/g)].map((m) => m[1].replace("https://blackmetal.tech/", "")),
-    ...[...launcherHtml.matchAll(/(?:src|href|poster)="\.\.\/([^"]+)"/g)].map((m) => m[1]),
     ...[...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1]),
     ...[...readFileSync(path.join(root, "404.html"), "utf8").matchAll(/(?:src|href|poster)="([^"]+)"/g)].map((m) => m[1]),
   ].filter(local);
@@ -35,7 +34,7 @@ test("assets resolve", () => {
 test("no unreferenced shots or clips", () => {
   const dir = path.join(root, "assets");
   const files = readdirSync(dir, { recursive: true }).filter((f) => /\.(webp|jpe?g|mp4|png)$/.test(f)).map((f) => `assets/${f}`);
-  const orphans = files.filter((f) => !html.includes(f) && !css.includes(f) && !launcherHtml.includes(f));
+  const orphans = files.filter((f) => !html.includes(f) && !css.includes(f));
   assert.deepEqual(orphans, [], `not used by the page: ${orphans.join(", ")}`);
 });
 
@@ -66,7 +65,7 @@ test("versions", () => {
 });
 
 test("alt and labels", () => {
-  for (const m of (html + launcherHtml).matchAll(/<img ([^>]*)>/g)) assert.ok(/alt="[^"]+"/.test(m[1]), `img without alt: ${m[1].slice(0, 60)}`);
+  for (const m of html.matchAll(/<img ([^>]*)>/g)) assert.ok(/alt="[^"]+"/.test(m[1]), `img without alt: ${m[1].slice(0, 60)}`);
   for (const m of html.matchAll(/<video ([^>]*)>/g)) assert.ok(/aria-label="[^"]+"/.test(m[1]), "video without aria-label");
 });
 
@@ -128,37 +127,66 @@ test("each picture opens its game's site in a new tab", () => {
 
 const REL = "https://github.com/blackmetaltech/launcher/releases/latest";
 const FILES = ["blackmetal-launcher-linux-x86_64.tar.gz", "blackmetal-launcher-linux-arm64.tar.gz", "blackmetal-launcher-macos-arm64.zip", "blackmetal-launcher-macos-x86_64.zip", "blackmetal-launcher-windows-x86_64.zip"];
+const launcher = () => html.slice(html.indexOf('id="launcher"'), html.indexOf('class="ours"'));
 
-test("launcher card on the front page", () => {
-  const card = html.slice(html.indexOf('id="launcher-card"'), html.indexOf('class="forge"'));
-  assert.ok(card.length > 0, "no launcher card before the forge line");
-  assert.match(card, /Version 0\.1\.0/);
-  for (const href of ['href="launcher/"', `href="${REL}"`, 'href="https://github.com/blackmetaltech/launcher"']) assert.ok(card.includes(href), `card lacks ${href}`);
-  assert.match(html, /<footer[\s\S]*href="launcher\/"/, "footer lacks the launcher link");
+test("the launcher block opens the page, before the first game", () => {
+  const at = html.indexOf('id="launcher"');
+  assert.ok(at > 0, "no launcher block");
+  assert.ok(at < html.indexOf('class="ours"'), "launcher block must come before the games heading");
+  assert.ok(at < html.indexOf('id="gigawatt"'), "launcher block must come before the first game card");
+  assert.ok(html.indexOf('<main>') < at, "launcher block belongs inside main");
+  assert.ok(!html.includes('id="launcher-card"'), "the old standalone launcher card is gone");
 });
 
-test("launcher page: five downloads that do not go stale, checksums, repo, honest notes", () => {
-  for (const f of FILES) assert.ok(launcherHtml.includes(`href="${REL}/download/${f}"`), `no download link for ${f}`);
-  assert.ok(launcherHtml.includes(`href="${REL}/download/SHA256SUMS"`), "no SHA256SUMS link");
-  assert.ok(launcherHtml.includes('href="https://github.com/blackmetaltech/launcher"'), "no repo link");
-  assert.ok(!/releases\/download\/v\d/.test(launcherHtml), "download links must use releases/latest, not a pinned tag");
-  assert.match(launcherHtml, /Version 0\.1\.0/);
-  assert.match(launcherHtml, /unsigned/i);
-  assert.match(launcherHtml, /SmartScreen/);
-  assert.match(launcherHtml, /Coming soon/);
-  assert.equal([...launcherHtml.matchAll(/<img /g)].length, 4, "four screenshots");
-  assert.match(launcherHtml, /<link rel="canonical" href="https:\/\/blackmetal\.tech\/launcher\/">/);
+test("launcher block: five downloads that do not go stale, checksums, repo, honest notes, one picture", () => {
+  const b = launcher();
+  for (const f of FILES) assert.ok(b.includes(`href="${REL}/download/${f}"`), `no download link for ${f}`);
+  assert.ok(b.includes(`href="${REL}/download/SHA256SUMS"`), "no SHA256SUMS link");
+  assert.ok(b.includes('href="https://github.com/blackmetaltech/launcher"'), "no repo link");
+  assert.ok(!/releases\/download\/v\d/.test(b), "launcher links must use releases/latest, not a pinned tag");
+  assert.match(b, /id="primary"/, "no primary button");
+  assert.match(b, /It installs and updates all the games/);
+  assert.match(b, /Version 0\.1\.0/);
+  assert.match(b, /unsigned/i);
+  assert.match(b, /SmartScreen/);
+  assert.match(b, /Coming soon/);
+  assert.equal([...b.matchAll(/<img /g)].length, 1, "one screenshot");
+  assert.match(html, /<footer[\s\S]*href="#launcher"/, "footer lacks the launcher link");
 });
 
-test("launcher is in the sitemap and in the deploy", () => {
-  assert.match(readFileSync(path.join(root, "sitemap.xml"), "utf8"), /<loc>https:\/\/blackmetal\.tech\/launcher\/<\/loc>/);
-  assert.match(readFileSync(path.join(root, ".github/workflows/pages.yml"), "utf8"), /cp -r [^\n]*\blauncher\b[^\n]* _site\//);
+const DIRECT = {
+  gigawatt: ["gigawatt", "v0.9.5", ["GIGAWATT-v0.9.5-linux.tar.gz", "GIGAWATT-v0.9.5-windows.zip", "GIGAWATT-v0.9.5-macos-arm64.zip", "GIGAWATT-v0.9.5-macos-x64.zip", "GIGAWATT-v0.9.5-android.apk"]],
+  spike: ["spikes", "v0.6.1", ["spike-linux-x86_64.zip", "spike-windows-x86_64.zip", "spike-macos-arm64.zip"]],
+  grid: ["grid", "v1.19.0", ["GRID-v1.19.0-linux.tar.gz", "GRID-v1.19.0-windows.zip", "GRID-v1.19.0-macos.zip"]],
+  equilibrium: ["equilibrium", "v0.14.1", ["EQUILIBRIUM-v0.14.1-linux.tar.gz", "EQUILIBRIUM-v0.14.1-windows.zip", "EQUILIBRIUM-v0.14.1-macos.zip"]],
+  circuits: ["circuits", "v0.7.1", ["CIRCUITS-v0.7.1-linux.tar.gz", "CIRCUITS-v0.7.1-windows.zip", "CIRCUITS-v0.7.1-macos.zip"]],
+};
+
+test("each game offers both ways: the launcher and a direct download from its own releases", () => {
+  for (const [id, [repo, tag, files]] of Object.entries(DIRECT)) {
+    const act = section(id);
+    assert.ok(act.includes('href="#launcher"'), `${id}: no pointer to the launcher`);
+    const direct = act.match(/<p class="direct">([\s\S]*?)<\/p>/)?.[1] ?? "";
+    const hrefs = [...direct.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(hrefs, files.map((f) => `https://github.com/blackmetaltech/${repo}/releases/download/${tag}/${f}`), `${id} direct links`);
+    assert.ok(tag.slice(1) === VERSIONS[id], `${id}: direct-download tag ${tag} does not match the card version ${VERSIONS[id]}`);
+    assert.ok(act.includes(`href="https://github.com/blackmetaltech/${repo}/releases/latest"`), `${id}: the releases link is kept`);
+    for (const a of direct.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)) assert.ok(a[1].includes("direct download"), `${id}: a direct link does not say which game it is for`);
+  }
+  assert.ok(!/class="direct"/.test(section("loadpath")), "loadpath has no build");
+});
+
+test("/launcher/ only redirects to the front-page block, and is not in the sitemap", () => {
+  assert.match(launcherHtml, /http-equiv="refresh" content="0; url=\/#launcher"/);
+  assert.match(launcherHtml, /<a href="\/#launcher"/, "no plain link for browsers that do not redirect");
+  assert.doesNotMatch(readFileSync(path.join(root, "sitemap.xml"), "utf8"), /launcher/);
+  assert.match(readFileSync(path.join(root, ".github/workflows/pages.yml"), "utf8"), /cp -r [^\n]*\blauncher\b[^\n]* _site\//, "the redirect page must be staged for deploy");
 });
 
 test("launcher assets are small", () => {
   for (const f of readdirSync(path.join(root, "assets", "launcher"))) assert.ok(statSync(path.join(root, "assets", "launcher", f)).size < 120 * 1024, `${f} over 120 KB`);
 });
 
-test("no private details in the launcher files", () => {
+test("no private details", () => {
   for (const t of [launcherHtml, html]) assert.doesNotMatch(t, /ixaxaar|\/home\/|\/run\/media|ghp_|github_pat_|@gmail/i);
 });

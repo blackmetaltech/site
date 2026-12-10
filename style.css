@@ -75,21 +75,23 @@ main { max-width: var(--col); margin: 0 auto; padding: 0 20px; }
 .links a.go { background: var(--bone); color: var(--night); border: 0; padding: 0 16px; margin-right: 8px; }
 
 /* ---------- launcher ---------- */
-.tool { padding: clamp(40px, 5vw, 64px) 0 clamp(48px, 6vw, 80px); border-top: 1px solid var(--rule); }
-.tool .tier, .tool-page .tier { white-space: normal; text-align: right; }
-.ours a { color: inherit; text-decoration: none; }
-.ours a:hover { color: var(--bone); }
-.logo a { display: block; color: inherit; }
-.tool-page { padding: clamp(40px, 5vw, 64px) 0 clamp(48px, 6vw, 80px); }
-.tool-page .shot { margin: 0 0 20px; }
-.lead { margin: 0 0 clamp(20px, 2.6vw, 32px); font-size: clamp(20px, 1.8vw, 24px); }
-.sub { margin: clamp(40px, 5vw, 64px) 0 8px; font: 600 13px/1.2 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
-.dl { list-style: none; margin: 0 0 18px; padding: 0; border-top: 1px solid var(--rule); }
-.dl li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; padding: 6px 12px; border-bottom: 1px solid var(--rule); }
+.launcher { padding: clamp(40px, 5vw, 64px) 0 0; }
+.launcher .tier { white-space: normal; text-align: right; }
+.lead { margin: 0 0 20px; font-size: clamp(20px, 1.8vw, 24px); }
+.primary { margin: 0 0 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.primary .go { display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; background: var(--bone); color: var(--night); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.launcher .shot { margin: 0 0 8px; }
+.sub { margin: 32px 0 8px; font: 600 13px/1.2 var(--body); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
+.dl { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-wrap: wrap; gap: 0 28px; border-top: 1px solid var(--rule); }
+.dl li { padding: 0 4px; }
 .dl a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 15px; }
 .dl .arch { margin-left: 10px; color: var(--dim); font-weight: 400; letter-spacing: .05em; }
-.dl .file { color: var(--dim); font-size: 14px; overflow-wrap: anywhere; }
-.dl li.mine { border: 1px solid var(--bone); }
+.dl li.mine { border-bottom: 2px solid var(--bone); }
+.notes { margin: 0 0 12px; color: var(--dim); }
+.ways { margin: 10px 0 0; color: var(--dim); }
+.ways a { color: var(--bone); }
+.direct { margin: 0; display: flex; flex-wrap: wrap; gap: 0 20px; }
+.direct a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
 
 /* ---------- forge line and footer ---------- */
 .forge { max-width: var(--col); margin: 0 auto; padding: clamp(48px, 6vw, 80px) 20px 0; border-top: 1px solid var(--rule); }

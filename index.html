@@ -35,6 +35,24 @@
 </header>
 
 <main>
+  <section class="launcher" id="launcher" aria-labelledby="launcher-name">
+    <div class="head"><h2 class="name" id="launcher-name">Launcher</h2><p class="tier">Version 0.1.0</p></div>
+    <p class="lead">Download the launcher. It installs and updates all the games.</p>
+    <p class="primary"><a class="go" id="primary" href="https://github.com/blackmetaltech/launcher/releases/latest">Download the launcher</a> <span class="plat" id="osnote">Pick the file for your system below.</span></p>
+    <img class="shot" src="assets/launcher/launcher-gigawatt.webp" width="1600" height="900" alt="The launcher with Gigawatt selected, an Install button and the game library below">
+    <h3 class="sub">All downloads</h3>
+    <ul class="dl">
+        <li data-os="windows"><a href="https://github.com/blackmetaltech/launcher/releases/latest/download/blackmetal-launcher-windows-x86_64.zip"><span class="os">Windows</span> <span class="arch">64-bit</span><span class="sr"> download</span></a></li>
+        <li data-os="mac-arm"><a href="https://github.com/blackmetaltech/launcher/releases/latest/download/blackmetal-launcher-macos-arm64.zip"><span class="os">macOS</span> <span class="arch">Apple silicon</span><span class="sr"> download</span></a></li>
+        <li data-os="mac-intel"><a href="https://github.com/blackmetaltech/launcher/releases/latest/download/blackmetal-launcher-macos-x86_64.zip"><span class="os">macOS</span> <span class="arch">Intel</span><span class="sr"> download</span></a></li>
+        <li data-os="linux-x86"><a href="https://github.com/blackmetaltech/launcher/releases/latest/download/blackmetal-launcher-linux-x86_64.tar.gz"><span class="os">Linux</span> <span class="arch">Intel and AMD</span><span class="sr"> download</span></a></li>
+        <li data-os="linux-arm"><a href="https://github.com/blackmetaltech/launcher/releases/latest/download/blackmetal-launcher-linux-arm64.tar.gz"><span class="os">Linux</span> <span class="arch">ARM64</span><span class="sr"> download</span></a></li>
+      <li data-os="sums"><a href="https://github.com/blackmetaltech/launcher/releases/latest/download/SHA256SUMS">SHA256SUMS <span class="sr">for the launcher files</span></a></li>
+    </ul>
+    <ul class="learn notes"><li>Version 0.1.0.</li><li>macOS builds are unsigned. The first time, right-click the app and choose Open.</li><li>Windows may show a SmartScreen warning. Choose More info, then Run anyway.</li><li>Games with no build yet show Coming soon.</li></ul>
+    <p class="links"><a href="https://github.com/blackmetaltech/launcher/releases/latest">Launcher releases</a><a href="https://github.com/blackmetaltech/launcher">Source <span class="sr">Launcher</span></a></p>
+  </section>
+
   <h2 class="ours">Our games</h2>
 
   <article class="act gigawatt tier-stable" id="gigawatt">
@@ -51,6 +69,8 @@
         <h3>Platforms</h3>
         <p class="plat">Linux, Windows, macOS, Android (preview). Version 0.9.5.</p>
         <p class="links"><a class="go" href="http://gigawatt.blackmetal.tech/" target="_blank" rel="noopener">Play <span class="sr">Gigawatt (opens in a new tab)</span></a><a href="https://github.com/blackmetaltech/gigawatt/releases/latest">Download <span class="sr">Gigawatt</span></a><a href="http://gigawatt.blackmetal.tech/wiki/">Wiki <span class="sr">Gigawatt</span></a><a href="https://github.com/blackmetaltech/gigawatt">Source <span class="sr">Gigawatt</span></a></p>
+        <p class="ways"><span class="lbl">Install from the <a href="#launcher">launcher</a>, or download without it:</span></p>
+        <p class="direct"><a href="https://github.com/blackmetaltech/gigawatt/releases/download/v0.9.5/GIGAWATT-v0.9.5-linux.tar.gz">Linux <span class="sr">Gigawatt direct download</span></a> <a href="https://github.com/blackmetaltech/gigawatt/releases/download/v0.9.5/GIGAWATT-v0.9.5-windows.zip">Windows <span class="sr">Gigawatt direct download</span></a> <a href="https://github.com/blackmetaltech/gigawatt/releases/download/v0.9.5/GIGAWATT-v0.9.5-macos-arm64.zip">macOS Apple silicon <span class="sr">Gigawatt direct download</span></a> <a href="https://github.com/blackmetaltech/gigawatt/releases/download/v0.9.5/GIGAWATT-v0.9.5-macos-x64.zip">macOS Intel <span class="sr">Gigawatt direct download</span></a> <a href="https://github.com/blackmetaltech/gigawatt/releases/download/v0.9.5/GIGAWATT-v0.9.5-android.apk">Android <span class="sr">Gigawatt direct download</span></a></p>
       </div>
     </div>
   </article>
@@ -72,6 +92,8 @@
         <h3>Platforms</h3>
         <p class="plat">Linux. Windows and macOS builds are not hand-tested. Version 0.6.1: a fifth Theory chapter, Populations, on what many cells do together.</p>
         <p class="links"><a class="go" href="https://spike.blackmetal.tech/" target="_blank" rel="noopener">Play <span class="sr">Spike (opens in a new tab)</span></a><a href="https://github.com/blackmetaltech/spikes/releases/latest">Download <span class="sr">Spike</span></a><a href="https://spike.blackmetal.tech/wiki/">Wiki <span class="sr">Spike</span></a><a href="https://github.com/blackmetaltech/spikes">Source <span class="sr">Spike</span></a></p>
+        <p class="ways"><span class="lbl">Install from the <a href="#launcher">launcher</a>, or download without it:</span></p>
+        <p class="direct"><a href="https://github.com/blackmetaltech/spikes/releases/download/v0.6.1/spike-linux-x86_64.zip">Linux <span class="sr">Spike direct download</span></a> <a href="https://github.com/blackmetaltech/spikes/releases/download/v0.6.1/spike-windows-x86_64.zip">Windows <span class="sr">Spike direct download</span></a> <a href="https://github.com/blackmetaltech/spikes/releases/download/v0.6.1/spike-macos-arm64.zip">macOS <span class="sr">Spike direct download</span></a></p>
       </div>
     </div>
   </article>
@@ -93,6 +115,8 @@
         <h3>Platforms</h3>
         <p class="plat">Linux. Windows and macOS builds are not hand-tested. Version 1.19.0: every job is in 3D, with an idea card before each new idea.</p>
         <p class="links"><a class="go" href="https://grid.blackmetal.tech/" target="_blank" rel="noopener">Play <span class="sr">Grid (opens in a new tab)</span></a><a href="https://github.com/blackmetaltech/grid/releases/latest">Download <span class="sr">Grid</span></a><a href="https://grid.blackmetal.tech/wiki/">Wiki <span class="sr">Grid</span></a><a href="https://github.com/blackmetaltech/grid">Source <span class="sr">Grid</span></a></p>
+        <p class="ways"><span class="lbl">Install from the <a href="#launcher">launcher</a>, or download without it:</span></p>
+        <p class="direct"><a href="https://github.com/blackmetaltech/grid/releases/download/v1.19.0/GRID-v1.19.0-linux.tar.gz">Linux <span class="sr">Grid direct download</span></a> <a href="https://github.com/blackmetaltech/grid/releases/download/v1.19.0/GRID-v1.19.0-windows.zip">Windows <span class="sr">Grid direct download</span></a> <a href="https://github.com/blackmetaltech/grid/releases/download/v1.19.0/GRID-v1.19.0-macos.zip">macOS <span class="sr">Grid direct download</span></a></p>
       </div>
     </div>
   </article>
@@ -114,6 +138,8 @@
         <h3>Platforms</h3>
         <p class="plat">Linux. Windows and macOS builds are not hand-tested. Version 0.14.1: every job is in the hall, with a concept card before each new idea.</p>
         <p class="links"><a class="go" href="https://equilibrium.blackmetal.tech/" target="_blank" rel="noopener">Play <span class="sr">Equilibrium (opens in a new tab)</span></a><a href="https://github.com/blackmetaltech/equilibrium/releases/latest">Download <span class="sr">Equilibrium</span></a><a href="https://equilibrium.blackmetal.tech/wiki/">Wiki <span class="sr">Equilibrium</span></a><a href="https://github.com/blackmetaltech/equilibrium">Source <span class="sr">Equilibrium</span></a></p>
+        <p class="ways"><span class="lbl">Install from the <a href="#launcher">launcher</a>, or download without it:</span></p>
+        <p class="direct"><a href="https://github.com/blackmetaltech/equilibrium/releases/download/v0.14.1/EQUILIBRIUM-v0.14.1-linux.tar.gz">Linux <span class="sr">Equilibrium direct download</span></a> <a href="https://github.com/blackmetaltech/equilibrium/releases/download/v0.14.1/EQUILIBRIUM-v0.14.1-windows.zip">Windows <span class="sr">Equilibrium direct download</span></a> <a href="https://github.com/blackmetaltech/equilibrium/releases/download/v0.14.1/EQUILIBRIUM-v0.14.1-macos.zip">macOS <span class="sr">Equilibrium direct download</span></a></p>
       </div>
     </div>
   </article>
@@ -135,6 +161,8 @@
         <h3>Platforms</h3>
         <p class="plat">Linux and Windows. Version 0.7.1: a new look, six chapters and seven repair jobs on old gadgets.</p>
         <p class="links"><a class="go" href="https://circuits.blackmetal.tech/" target="_blank" rel="noopener">Play <span class="sr">Circuits (opens in a new tab)</span></a><a href="https://github.com/blackmetaltech/circuits/releases/latest">Download <span class="sr">Circuits</span></a><a href="https://circuits.blackmetal.tech/wiki/">Wiki <span class="sr">Circuits</span></a><a href="https://github.com/blackmetaltech/circuits">Source <span class="sr">Circuits</span></a></p>
+        <p class="ways"><span class="lbl">Install from the <a href="#launcher">launcher</a>, or download without it:</span></p>
+        <p class="direct"><a href="https://github.com/blackmetaltech/circuits/releases/download/v0.7.1/CIRCUITS-v0.7.1-linux.tar.gz">Linux <span class="sr">Circuits direct download</span></a> <a href="https://github.com/blackmetaltech/circuits/releases/download/v0.7.1/CIRCUITS-v0.7.1-windows.zip">Windows <span class="sr">Circuits direct download</span></a> <a href="https://github.com/blackmetaltech/circuits/releases/download/v0.7.1/CIRCUITS-v0.7.1-macos.zip">macOS <span class="sr">Circuits direct download</span></a></p>
       </div>
     </div>
   </article>
@@ -153,24 +181,6 @@
       </div>
     </div>
   </article>
-
-  <section class="tool" id="launcher-card" aria-labelledby="launcher-name">
-    <div class="head"><h2 class="name" id="launcher-name">Launcher</h2><p class="tier">Version 0.1.0</p></div>
-    <a class="toplay" href="launcher/" aria-label="Open the Launcher page">
-      <img class="shot" src="assets/launcher/launcher-gigawatt.webp" width="1600" height="900" loading="lazy" alt="The launcher with Gigawatt selected, an Install button and the game library below">
-    </a>
-    <div class="facts">
-      <div>
-        <h3>What it does</h3>
-        <p class="plat">One app that installs, updates and starts all our games.</p>
-      </div>
-      <div>
-        <h3>Platforms</h3>
-        <p class="plat">Windows, macOS and Linux. Version 0.1.0.</p>
-        <p class="links"><a class="go" href="launcher/">Launcher <span class="sr">page and downloads</span></a><a href="https://github.com/blackmetaltech/launcher/releases/latest">Download <span class="sr">Launcher</span></a><a href="https://github.com/blackmetaltech/launcher">Source <span class="sr">Launcher</span></a></p>
-      </div>
-    </div>
-  </section>
 
   <section class="forge" aria-label="Still in the forge">
     <p><span class="lbl">Still in the forge</span> <span class="what">and more</span></p>
@@ -206,10 +216,33 @@
 })();
 </script>
 
+<script>
+(function () {
+  var ua = (navigator.userAgent || "") + " " + (navigator.platform || "");
+  var key = null, name = "";
+  if (/Win/i.test(ua)) { key = "windows"; name = "Windows"; }
+  else if (/Mac/i.test(ua)) { key = "mac-arm"; name = "macOS, Apple silicon"; }
+  else if (/Linux|X11/i.test(ua) && !/Android/i.test(ua)) {
+    var arm = /aarch64|arm64/i.test(ua);
+    key = arm ? "linux-arm" : "linux-x86"; name = arm ? "Linux, ARM64" : "Linux, Intel and AMD";
+  }
+  if (!key) return;
+  var item = document.querySelector('.dl [data-os="' + key + '"]');
+  var primary = document.getElementById("primary");
+  if (!item || !primary) return;
+  item.classList.add("mine");
+  primary.href = item.querySelector("a").href;
+  primary.firstChild.nodeValue = "Download the launcher for " + name;
+  document.getElementById("osnote").textContent = key === "mac-arm"
+    ? "On an Intel Mac, use the Intel file below."
+    : "The other systems are below.";
+})();
+</script>
+
 <footer class="foot">
   <svg aria-hidden="true"><use href="#mark"/></svg>
   <p>No cookies. No trackers.</p>
-  <p><a href="launcher/">Launcher</a> · <a href="https://github.com/blackmetaltech/site">Source of this site</a></p>
+  <p><a href="#launcher">Launcher</a> · <a href="https://github.com/blackmetaltech/site">Source of this site</a></p>
 </footer>
 </body>
 </html>
