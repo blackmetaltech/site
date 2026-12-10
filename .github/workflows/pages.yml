@@ -22,7 +22,7 @@ jobs:
       - name: Stage the static site
         run: |
           mkdir _site
-          cp -r index.html 404.html style.css favicon.svg robots.txt sitemap.xml CNAME assets _site/
+          cp -r index.html 404.html style.css favicon.svg robots.txt sitemap.xml CNAME assets launcher _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

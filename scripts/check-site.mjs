@@ -8,6 +8,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const html = readFileSync(path.join(root, "index.html"), "utf8");
 const css = readFileSync(path.join(root, "style.css"), "utf8");
+const launcherHtml = readFileSync(path.join(root, "launcher", "index.html"), "utf8");
 const local = (ref) => ref && !/^(https?:|data:|#|\/\/)/.test(ref);
 const onDisk = (ref) => existsSync(path.join(root, ref.replace(/^\//, "")));
 
@@ -23,6 +24,7 @@ test("assets resolve", () => {
   const refs = [
     ...[...html.matchAll(/(?:src|href|poster)="([^"]+)"/g)].map((m) => m[1]),
     ...[...html.matchAll(/content="(https:\/\/blackmetal\.tech\/assets\/[^"]+)"/g)].map((m) => m[1].replace("https://blackmetal.tech/", "")),
+    ...[...launcherHtml.matchAll(/(?:src|href|poster)="\.\.\/([^"]+)"/g)].map((m) => m[1]),
     ...[...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map((m) => m[1]),
     ...[...readFileSync(path.join(root, "404.html"), "utf8").matchAll(/(?:src|href|poster)="([^"]+)"/g)].map((m) => m[1]),
   ].filter(local);
@@ -33,7 +35,7 @@ test("assets resolve", () => {
 test("no unreferenced shots or clips", () => {
   const dir = path.join(root, "assets");
   const files = readdirSync(dir, { recursive: true }).filter((f) => /\.(webp|jpe?g|mp4|png)$/.test(f)).map((f) => `assets/${f}`);
-  const orphans = files.filter((f) => !html.includes(f) && !css.includes(f));
+  const orphans = files.filter((f) => !html.includes(f) && !css.includes(f) && !launcherHtml.includes(f));
   assert.deepEqual(orphans, [], `not used by the page: ${orphans.join(", ")}`);
 });
 
@@ -64,7 +66,7 @@ test("versions", () => {
 });
 
 test("alt and labels", () => {
-  for (const m of html.matchAll(/<img ([^>]*)>/g)) assert.ok(/alt="[^"]+"/.test(m[1]), `img without alt: ${m[1].slice(0, 60)}`);
+  for (const m of (html + launcherHtml).matchAll(/<img ([^>]*)>/g)) assert.ok(/alt="[^"]+"/.test(m[1]), `img without alt: ${m[1].slice(0, 60)}`);
   for (const m of html.matchAll(/<video ([^>]*)>/g)) assert.ok(/aria-label="[^"]+"/.test(m[1]), "video without aria-label");
 });
 
@@ -122,4 +124,41 @@ test("each picture opens its game's site in a new tab", () => {
     assert.ok(pic[1].includes('target="_blank"') && pic[1].includes('rel="noopener"'), `${id}: picture link must open a new tab safely`);
     assert.match(pic[1], /aria-label="[^"]+ in a new tab"/, `${id}: picture link needs a label`);
   }
+});
+
+const REL = "https://github.com/blackmetaltech/launcher/releases/latest";
+const FILES = ["blackmetal-launcher-linux-x86_64.tar.gz", "blackmetal-launcher-linux-arm64.tar.gz", "blackmetal-launcher-macos-arm64.zip", "blackmetal-launcher-macos-x86_64.zip", "blackmetal-launcher-windows-x86_64.zip"];
+
+test("launcher card on the front page", () => {
+  const card = html.slice(html.indexOf('id="launcher-card"'), html.indexOf('class="forge"'));
+  assert.ok(card.length > 0, "no launcher card before the forge line");
+  assert.match(card, /Version 0\.1\.0/);
+  for (const href of ['href="launcher/"', `href="${REL}"`, 'href="https://github.com/blackmetaltech/launcher"']) assert.ok(card.includes(href), `card lacks ${href}`);
+  assert.match(html, /<footer[\s\S]*href="launcher\/"/, "footer lacks the launcher link");
+});
+
+test("launcher page: five downloads that do not go stale, checksums, repo, honest notes", () => {
+  for (const f of FILES) assert.ok(launcherHtml.includes(`href="${REL}/download/${f}"`), `no download link for ${f}`);
+  assert.ok(launcherHtml.includes(`href="${REL}/download/SHA256SUMS"`), "no SHA256SUMS link");
+  assert.ok(launcherHtml.includes('href="https://github.com/blackmetaltech/launcher"'), "no repo link");
+  assert.ok(!/releases\/download\/v\d/.test(launcherHtml), "download links must use releases/latest, not a pinned tag");
+  assert.match(launcherHtml, /Version 0\.1\.0/);
+  assert.match(launcherHtml, /unsigned/i);
+  assert.match(launcherHtml, /SmartScreen/);
+  assert.match(launcherHtml, /Coming soon/);
+  assert.equal([...launcherHtml.matchAll(/<img /g)].length, 4, "four screenshots");
+  assert.match(launcherHtml, /<link rel="canonical" href="https:\/\/blackmetal\.tech\/launcher\/">/);
+});
+
+test("launcher is in the sitemap and in the deploy", () => {
+  assert.match(readFileSync(path.join(root, "sitemap.xml"), "utf8"), /<loc>https:\/\/blackmetal\.tech\/launcher\/<\/loc>/);
+  assert.match(readFileSync(path.join(root, ".github/workflows/pages.yml"), "utf8"), /cp -r [^\n]*\blauncher\b[^\n]* _site\//);
+});
+
+test("launcher assets are small", () => {
+  for (const f of readdirSync(path.join(root, "assets", "launcher"))) assert.ok(statSync(path.join(root, "assets", "launcher", f)).size < 120 * 1024, `${f} over 120 KB`);
+});
+
+test("no private details in the launcher files", () => {
+  for (const t of [launcherHtml, html]) assert.doesNotMatch(t, /ixaxaar|\/home\/|\/run\/media|ghp_|github_pat_|@gmail/i);
 });
