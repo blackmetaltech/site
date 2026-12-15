@@ -40,7 +40,7 @@ test("no unreferenced shots or clips", () => {
 
 const ORDER = ["gigawatt", "spike", "grid", "equilibrium", "circuits", "loadpath"];
 const TIERS = { gigawatt: "stable", spike: "stable", grid: "beta", equilibrium: "beta", circuits: "beta", loadpath: "alpha" };
-const VERSIONS = { gigawatt: "0.9.5", spike: "0.6.1", grid: "1.19.0", equilibrium: "0.14.1", circuits: "0.7.1" };
+const VERSIONS = { gigawatt: "0.9.5", spike: "0.6.2", grid: "1.19.0", equilibrium: "0.14.1", circuits: "0.7.1" };
 
 test("six acts in order", () => {
   assert.deepEqual([...html.matchAll(/<article class="act [^"]*" id="([^"]+)"/g)].map((m) => m[1]), ORDER);
@@ -156,7 +156,7 @@ test("launcher block: five downloads that do not go stale, checksums, repo, hone
 
 const DIRECT = {
   gigawatt: ["gigawatt", "v0.9.5", ["GIGAWATT-v0.9.5-linux.tar.gz", "GIGAWATT-v0.9.5-windows.zip", "GIGAWATT-v0.9.5-macos-arm64.zip", "GIGAWATT-v0.9.5-macos-x64.zip", "GIGAWATT-v0.9.5-android.apk"]],
-  spike: ["spikes", "v0.6.1", ["spike-linux-x86_64.zip", "spike-windows-x86_64.zip", "spike-macos-arm64.zip"]],
+  spike: ["spikes", "v0.6.2", ["spike-linux-x86_64.zip", "spike-windows-x86_64.zip", "spike-macos-arm64.zip"]],
   grid: ["grid", "v1.19.0", ["GRID-v1.19.0-linux.tar.gz", "GRID-v1.19.0-windows.zip", "GRID-v1.19.0-macos.zip"]],
   equilibrium: ["equilibrium", "v0.14.1", ["EQUILIBRIUM-v0.14.1-linux.tar.gz", "EQUILIBRIUM-v0.14.1-windows.zip", "EQUILIBRIUM-v0.14.1-macos.zip"]],
   circuits: ["circuits", "v0.7.1", ["CIRCUITS-v0.7.1-linux.tar.gz", "CIRCUITS-v0.7.1-windows.zip", "CIRCUITS-v0.7.1-macos.zip"]],
