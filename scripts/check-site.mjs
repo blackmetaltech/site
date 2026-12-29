@@ -38,11 +38,12 @@ test("no unreferenced shots or clips", () => {
   assert.deepEqual(orphans, [], `not used by the page: ${orphans.join(", ")}`);
 });
 
-const ORDER = ["gigawatt", "spike", "grid", "equilibrium", "circuits", "loadpath"];
-const TIERS = { gigawatt: "stable", spike: "stable", grid: "beta", equilibrium: "beta", circuits: "beta", loadpath: "alpha" };
+const ORDER = ["gigawatt", "spike", "grid", "equilibrium", "circuits", "loadpath", "diagnostics", "passbook"];
+const NOBUILD = ["loadpath", "diagnostics", "passbook"];
+const TIERS = { gigawatt: "stable", spike: "stable", grid: "beta", equilibrium: "beta", circuits: "beta", loadpath: "alpha", diagnostics: "alpha", passbook: "alpha" };
 const VERSIONS = { gigawatt: "0.9.5", spike: "0.6.2", grid: "1.19.0", equilibrium: "0.14.1", circuits: "0.7.1" };
 
-test("six acts in order", () => {
+test("every act is on the page, in order", () => {
   assert.deepEqual([...html.matchAll(/<article class="act [^"]*" id="([^"]+)"/g)].map((m) => m[1]), ORDER);
 });
 
@@ -54,10 +55,10 @@ test("tiers", () => {
   }
 });
 
-test("loadpath has no way in; the others do", () => {
+test("a game with no build offers no way in; the others do", () => {
   const words = (id) => [...section(id).matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)].map((m) => m[1].replace(/<[^>]+>/g, "").trim().split(/\s+/)[0]);
-  assert.ok(!words("loadpath").some((w) => /^(Play|Download)$/.test(w)));
-  for (const id of ORDER.filter((i) => i !== "loadpath")) assert.ok(words(id).includes("Play") && words(id).includes("Download"), `${id} links: ${words(id)}`);
+  for (const id of NOBUILD) assert.ok(!words(id).some((w) => /^(Play|Download)$/.test(w)), `${id} offers a way in it does not have`);
+  for (const id of ORDER.filter((i) => !NOBUILD.includes(i))) assert.ok(words(id).includes("Play") && words(id).includes("Download"), `${id} links: ${words(id)}`);
 });
 
 test("versions", () => {
@@ -69,7 +70,7 @@ test("alt and labels", () => {
   for (const m of html.matchAll(/<video ([^>]*)>/g)) assert.ok(/aria-label="[^"]+"/.test(m[1]), "video without aria-label");
 });
 
-test("description names six games", () => {
+test("the description names every game", () => {
   const d = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? "";
   for (const id of ORDER) assert.ok(d.toLowerCase().includes(id), `description lacks ${id}`);
 });
@@ -84,7 +85,7 @@ test("minimal black", () => {
   assert.doesNotMatch(css, /outline:\s*(none|0)/);
 });
 
-const NAMES = { gigawatt: "Gigawatt", spike: "Spike", grid: "Grid", equilibrium: "Equilibrium", circuits: "Circuits", loadpath: "Loadpath" };
+const NAMES = { gigawatt: "Gigawatt", spike: "Spike", grid: "Grid", equilibrium: "Equilibrium", circuits: "Circuits", loadpath: "Loadpath", diagnostics: "Diagnostics", passbook: "Passbook" };
 
 test("links name their game", () => {
   for (const [id, name] of Object.entries(NAMES)) {
@@ -173,7 +174,7 @@ test("each game offers both ways: the launcher and a direct download from its ow
     assert.ok(act.includes(`href="https://github.com/blackmetaltech/${repo}/releases/latest"`), `${id}: the releases link is kept`);
     for (const a of direct.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)) assert.ok(a[1].includes("direct download"), `${id}: a direct link does not say which game it is for`);
   }
-  assert.ok(!/class="direct"/.test(section("loadpath")), "loadpath has no build");
+  for (const id of NOBUILD) assert.ok(!/class="direct"/.test(section(id)), `${id} has no build`);
 });
 
 test("/launcher/ only redirects to the front-page block, and is not in the sitemap", () => {
