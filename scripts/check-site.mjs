@@ -40,19 +40,20 @@ test("no unreferenced shots or clips", () => {
 
 const ORDER = ["gigawatt", "spike", "grid", "equilibrium", "circuits", "loadpath", "diagnostics", "passbook"];
 const NOBUILD = ["loadpath", "diagnostics", "passbook"];
-const TIERS = { gigawatt: "stable", spike: "stable", grid: "beta", equilibrium: "beta", circuits: "beta", loadpath: "alpha", diagnostics: "alpha", passbook: "alpha" };
-const VERSIONS = { gigawatt: "0.9.5", spike: "0.6.2", grid: "1.19.0", equilibrium: "0.14.1", circuits: "0.7.1" };
+const BADGE = { gigawatt: "Version 0.10.0", spike: "Version 0.6.2", grid: "Version 1.20.0", equilibrium: "Version 0.15.0", circuits: "Version 0.8.0", loadpath: "Coming soon", diagnostics: "Coming soon", passbook: "Coming soon" };
+const VERSIONS = { gigawatt: "0.10.0", spike: "0.6.2", grid: "1.20.0", equilibrium: "0.15.0", circuits: "0.8.0" };
 
 test("every act is on the page, in order", () => {
   assert.deepEqual([...html.matchAll(/<article class="act [^"]*" id="([^"]+)"/g)].map((m) => m[1]), ORDER);
 });
 
-test("tiers", () => {
-  for (const [id, tier] of Object.entries(TIERS)) {
+test("badges show the version or Coming soon, and no quality label", () => {
+  for (const [id, badge] of Object.entries(BADGE)) {
     const act = section(id);
-    assert.match(html.slice(html.lastIndexOf("<article", html.indexOf(`id="${id}"`)), html.indexOf(`id="${id}"`)), new RegExp(`tier-${tier}\\b`), `${id} is not ${tier}`);
-    assert.equal(act.match(/<p class="tier">([^<]+)</)?.[1].trim().toLowerCase(), tier, `${id} tier text`);
+    assert.equal(act.match(/<p class="tier">([^<]+)</)?.[1].trim(), badge, `${id} badge text`);
+    assert.doesNotMatch(act.slice(0, act.indexOf(`id="${id}"`) + 40), /tier-/, `${id} still carries a tier class`);
   }
+  assert.doesNotMatch(html + launcherHtml, /untested|\balpha\b|\bbeta\b|early access|preview|experimental|work in progress|pre-?release|not (yet )?(hand-)?tested|unstable|in development/i, "no quality labels on the page");
 });
 
 test("a game with no build offers no way in; the others do", () => {
@@ -156,11 +157,11 @@ test("launcher block: five downloads that do not go stale, checksums, repo, hone
 });
 
 const DIRECT = {
-  gigawatt: ["gigawatt", "v0.9.5", ["GIGAWATT-v0.9.5-linux.tar.gz", "GIGAWATT-v0.9.5-windows.zip", "GIGAWATT-v0.9.5-macos-arm64.zip", "GIGAWATT-v0.9.5-macos-x64.zip", "GIGAWATT-v0.9.5-android.apk"]],
+  gigawatt: ["gigawatt", "v0.10.0", ["GIGAWATT-v0.10.0-linux.tar.gz", "GIGAWATT-v0.10.0-windows.zip", "GIGAWATT-v0.10.0-macos-arm64.zip", "GIGAWATT-v0.10.0-macos-x64.zip", "GIGAWATT-0.10.0-android-debug.apk"]],
   spike: ["spikes", "v0.6.2", ["spike-linux-x86_64.zip", "spike-windows-x86_64.zip", "spike-macos-arm64.zip"]],
-  grid: ["grid", "v1.19.0", ["GRID-v1.19.0-linux.tar.gz", "GRID-v1.19.0-windows.zip", "GRID-v1.19.0-macos.zip"]],
-  equilibrium: ["equilibrium", "v0.14.1", ["EQUILIBRIUM-v0.14.1-linux.tar.gz", "EQUILIBRIUM-v0.14.1-windows.zip", "EQUILIBRIUM-v0.14.1-macos.zip"]],
-  circuits: ["circuits", "v0.7.1", ["CIRCUITS-v0.7.1-linux.tar.gz", "CIRCUITS-v0.7.1-windows.zip", "CIRCUITS-v0.7.1-macos.zip"]],
+  grid: ["grid", "v1.20.0", ["GRID-v1.20.0-linux.tar.gz", "GRID-v1.20.0-windows.zip", "GRID-v1.20.0-macos.zip", "GRID-1.20.0-android-debug.apk"]],
+  equilibrium: ["equilibrium", "v0.15.0", ["EQUILIBRIUM-v0.15.0-linux.tar.gz", "EQUILIBRIUM-v0.15.0-windows.zip", "EQUILIBRIUM-v0.15.0-macos.zip", "EQUILIBRIUM-0.15.0-android-debug.apk"]],
+  circuits: ["circuits", "v0.8.0", ["CIRCUITS-v0.8.0-linux.tar.gz", "CIRCUITS-v0.8.0-windows.zip", "CIRCUITS-v0.8.0-macos.zip", "CIRCUITS-0.8.0-android-debug.apk"]],
 };
 
 test("each game offers both ways: the launcher and a direct download from its own releases", () => {
@@ -171,6 +172,8 @@ test("each game offers both ways: the launcher and a direct download from its ow
     const hrefs = [...direct.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
     assert.deepEqual(hrefs, files.map((f) => `https://github.com/blackmetaltech/${repo}/releases/download/${tag}/${f}`), `${id} direct links`);
     assert.ok(tag.slice(1) === VERSIONS[id], `${id}: direct-download tag ${tag} does not match the card version ${VERSIONS[id]}`);
+    assert.equal(/Android \(APK\)/.test(direct), id !== "spike", `${id}: Android (APK) link only where there is a build`);
+    if (id !== "spike") assert.match(act, /allow installing from unknown sources/, `${id}: no Android install note`);
     assert.ok(act.includes(`href="https://github.com/blackmetaltech/${repo}/releases/latest"`), `${id}: the releases link is kept`);
     for (const a of direct.matchAll(/<a [^>]*>([\s\S]*?)<\/a>/g)) assert.ok(a[1].includes("direct download"), `${id}: a direct link does not say which game it is for`);
   }
